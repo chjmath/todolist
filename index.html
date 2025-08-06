@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>To Do List</h1>
+            <div class="view-toggle">
+                <button id="listViewBtn" class="view-btn active">리스트</button>
+                <button id="calendarViewBtn" class="view-btn">달력</button>
+            </div>
+        </header>
+
+        <div class="todo-input-section">
+            <div class="input-group">
+                <input type="text" id="todoInput" placeholder="할 일을 입력하세요...">
+                <input type="date" id="todoDate">
+                <button id="addTodoBtn">추가</button>
+            </div>
+        </div>
+
+        <!-- 리스트 뷰 -->
+        <div id="listView" class="view-container active">
+            <div class="todo-list" id="todoList">
+                <!-- 할일 목록이 여기에 동적으로 추가됩니다 -->
+            </div>
+        </div>
+
+        <!-- 달력 뷰 -->
+        <div id="calendarView" class="view-container">
+            <div class="calendar-header">
+                <button id="prevMonth">&lt;</button>
+                <h2 id="currentMonth"></h2>
+                <button id="nextMonth">&gt;</button>
+            </div>
+            <div class="calendar-grid">
+                <div class="calendar-weekdays">
+                    <div>일</div>
+                    <div>월</div>
+                    <div>화</div>
+                    <div>수</div>
+                    <div>목</div>
+                    <div>금</div>
+                    <div>토</div>
+                </div>
+                <div id="calendarDays" class="calendar-days">
+                    <!-- 달력 날짜들이 여기에 동적으로 추가됩니다 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 할일 편집 모달 -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>할 일 수정</h3>
+            <input type="text" id="editTodoInput" placeholder="할 일을 입력하세요...">
+            <input type="date" id="editTodoDate">
+            <div class="modal-buttons">
+                <button id="saveEditBtn">저장</button>
+                <button id="cancelEditBtn">취소</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
